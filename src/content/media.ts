@@ -1,0 +1,147 @@
+/**
+ * PHOTOGRAPHY, LOGOS & VIDEO
+ *
+ * Images: drop files into /public/images using EXACTLY the filenames below.
+ * The website detects them automatically — no code changes needed. Until a
+ * file exists, an elegant labelled placeholder is shown in its place.
+ *
+ * Videos: paste a YouTube or Vimeo link (or a direct .mp4 URL) into `url`.
+ * While `url` is empty, a "film coming soon" placeholder is shown.
+ *
+ * See ASSETS.md for the full brief, sizes and crop guidance.
+ */
+
+export type MediaItem = {
+  src: string
+  alt: string
+  /** Short label shown on the placeholder */
+  label: string
+  /** Guidance shown on the placeholder: orientation / subject */
+  spec: string
+}
+
+const img = (file: string, alt: string, label: string, spec: string): MediaItem => ({
+  src: `/images/${file}`,
+  alt,
+  label,
+  spec,
+})
+
+export const media = {
+  heroPortrait: img(
+    'dorothy-hero-portrait.jpg',
+    'Dorothy “Dhottie” Osango, CEO of Blue Future Insurance Agency and Dhottie Global',
+    'Executive portrait',
+    'Vertical 4:5 · min. 1600 × 2000px',
+  ),
+  warmPortrait: img(
+    'dorothy-warm-portrait.jpg',
+    'A warm, natural portrait of Dorothy Osango',
+    'Warm natural portrait',
+    'Vertical 4:5 · min. 1400 × 1750px',
+  ),
+  fullLength: img(
+    'dorothy-full-length.jpg',
+    'Full-length portrait of Dorothy Osango',
+    'Full-length portrait',
+    'Vertical 2:3 · min. 1400 × 2100px',
+  ),
+  speaking: img(
+    'dorothy-speaking.jpg',
+    'Dorothy Osango speaking at an event',
+    'Speaking / event photograph',
+    'Landscape 3:2 · min. 2000 × 1333px',
+  ),
+  corporateEvent: img(
+    'dorothy-corporate-event.jpg',
+    'Dorothy Osango at a corporate event',
+    'Corporate event moment',
+    'Landscape 3:2 · min. 2000 × 1333px',
+  ),
+  candid: img(
+    'dorothy-candid.jpg',
+    'A candid moment with Dorothy Osango',
+    'Candid / lifestyle portrait',
+    'Vertical 4:5 · min. 1400 × 1750px',
+  ),
+  withBook: img(
+    'dorothy-with-book.jpg',
+    'Dorothy Osango holding her memoir, The Blue Future',
+    'Dorothy with her book',
+    'Vertical 4:5 · min. 1400 × 1750px',
+  ),
+  bookCover: img(
+    'book-cover.jpg',
+    'Cover of The Blue Future: Grit, Growth, and the Giving Heart by Dorothy Osango',
+    'Book cover',
+    'Front cover · 2:3 · min. 1200 × 1800px',
+  ),
+  blueFutureLogo: img(
+    'blue-future-logo.png',
+    'Blue Future Insurance Agency logo',
+    'Blue Future logo',
+    'Transparent PNG or SVG',
+  ),
+  dhottieGlobalLogo: img(
+    'dhottie-global-logo.png',
+    'Dhottie Global logo',
+    'Dhottie Global logo',
+    'Transparent PNG or SVG',
+  ),
+  blueFutureAdvisory: img(
+    'blue-future-advisory.jpg',
+    'Dorothy Osango in an advisory conversation at Blue Future Insurance Agency',
+    'Blue Future — advisory moment',
+    'Landscape 3:2 · min. 2000 × 1333px',
+  ),
+  dhottieGlobalWork: img(
+    'dhottie-global-work.jpg',
+    'Dhottie Global brand and corporate work',
+    'Dhottie Global — brand work',
+    'Landscape 3:2 · min. 2000 × 1333px',
+  ),
+  award1: img('award-1.jpg', 'Award presented to Dorothy Osango', 'Award / certificate 1', 'Any orientation'),
+  award2: img('award-2.jpg', 'Award presented to Dorothy Osango', 'Award / certificate 2', 'Any orientation'),
+  award3: img('award-3.jpg', 'Award presented to Dorothy Osango', 'Award / certificate 3', 'Any orientation'),
+} satisfies Record<string, MediaItem>
+
+export type VideoItem = {
+  /** YouTube, Vimeo or direct .mp4 link. Leave empty to show the placeholder. */
+  url: string
+  title: string
+  /** Poster image shown before playback */
+  poster: MediaItem
+}
+
+export const videos = {
+  introduction: {
+    url: '', // TODO: e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX
+    title: 'In her own words — an introduction to Dorothy Osango',
+    poster: img(
+      'video-poster-introduction.jpg',
+      'Dorothy Osango — introduction film',
+      'Introduction film poster',
+      'Landscape 16:9 · 1920 × 1080px',
+    ),
+  },
+  speakingReel: {
+    url: '', // TODO: speaking / keynote highlights
+    title: 'Dorothy Osango — speaking highlights',
+    poster: img(
+      'video-poster-speaking.jpg',
+      'Dorothy Osango speaking on stage',
+      'Speaking reel poster',
+      'Landscape 16:9 · 1920 × 1080px',
+    ),
+  },
+  bookFilm: {
+    url: '', // TODO: book trailer or author conversation
+    title: 'The Blue Future — a conversation with the author',
+    poster: img(
+      'video-poster-book.jpg',
+      'Dorothy Osango with The Blue Future',
+      'Book film poster',
+      'Landscape 16:9 · 1920 × 1080px',
+    ),
+  },
+} satisfies Record<string, VideoItem>
