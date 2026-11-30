@@ -95,7 +95,7 @@ export function Header() {
           >
             <Monogram className={cn('w-10 text-[0.95rem] transition-colors', light || open ? 'text-gold' : 'text-gold-ink')} />
             <span className="flex flex-col leading-none">
-              <span className="font-serif text-[1.35rem] font-medium tracking-tight">Dorothy Osango</span>
+              <span className="whitespace-nowrap font-serif text-[1.35rem] font-medium tracking-tight">Dorothy Osango</span>
               <span
                 className={cn(
                   'mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.34em]',
@@ -108,15 +108,15 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-5 min-[1440px]:gap-7">
               {nav.map((item) => (
-                <li key={item.to}>
+                <li key={item.to} className={item.to === '/' ? 'hidden min-[1440px]:block' : undefined}>
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
                       cn(
-                        'relative py-2 text-[0.8125rem] font-medium tracking-wide transition-colors duration-300',
+                        'relative whitespace-nowrap py-2 text-[0.8125rem] font-medium tracking-wide transition-colors duration-300',
                         "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:content-['']",
                         'hover:after:scale-x-100',
                         light ? 'text-ivory/85 hover:text-ivory after:bg-gold' : 'text-navy/75 hover:text-navy after:bg-gold-ink',

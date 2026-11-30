@@ -57,6 +57,7 @@ export const nav = [
   { label: 'Blue Future', to: '/blue-future' },
   { label: 'Dhottie Global', to: '/dhottie-global' },
   { label: 'The Book', to: '/the-book' },
+  { label: 'Gallery', to: '/gallery' },
   { label: 'Contact', to: '/contact' },
 ] as const
 

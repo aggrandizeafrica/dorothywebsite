@@ -16,6 +16,11 @@ Export as high-quality JPG (sRGB, about 80% quality). Keep the long edge at 2400
 | `dorothy-speaking.jpg` | Home speaking section | Landscape 3:2. Speaking on stage or at an event. |
 | `dorothy-corporate-event.jpg` | About, chapter IV "The Journey" | Landscape 3:2. Corporate event or leadership moment. |
 | `dorothy-with-book.jpg` | About chapter VIII, The Book page | Vertical 4:5. Dorothy holding *The Blue Future*. |
+| `dorothy-early-career.jpg` | About, chapter I "The Beginning" | Landscape 3:2. Any photo from her early insurance days (2017 onward). |
+| `dorothy-speaking-2.jpg`, `dorothy-speaking-3.jpg` | Leadership → Speaking, "on stage" strip | Vertical 4:5. Additional stage, panel or audience moments. |
+| `blue-future-team.jpg` | Blue Future page, About chapter V, Gallery | Landscape 3:2. Dorothy with her team. |
+| `blue-future-office.jpg` | Blue Future page | Vertical 4:5. The office, reception or workspace. |
+| `dhottie-global-work-1.jpg` … `-3.jpg` | Dhottie Global → Selected Work | Vertical 4:5. Brand work, events or corporate moments (only work Dhottie Global may show publicly). |
 | `blue-future-advisory.jpg` | Blue Future page | Vertical 4:5 crop. Authentic advisory or team moment (no stock handshakes). |
 | `dhottie-global-work.jpg` | Dhottie Global page | Landscape 4:3. Brand or corporate work, events or the team. |
 | `certificate-liberty-2018.jpg` | Leadership → Recognition | Liberty Certificate of Recognition, 2018 Academy Contest. Upright, cropped to the certificate. |
@@ -24,6 +29,19 @@ Export as high-quality JPG (sRGB, about 80% quality). Keep the long edge at 2400
 | `certificate-aki-2021.jpg` | Leadership → Recognition | AKI Awards 2021 Certificate of Commendation |
 
 Focal point: portraits are cropped around 50% horizontally and 20–30% from the top. If a crop cuts off a face, adjust the `position` prop where that image is used (e.g. `position="50% 15%"`).
+
+## 1b. Gallery → `public/images/gallery/`
+
+The Gallery page (`/gallery`) already shows all the portraits, certificates and page photos listed above. It also has extra slots in `public/images/gallery/`:
+
+| Filenames | Category |
+|---|---|
+| `portrait-06.jpg`, `portrait-07.jpg`, `portrait-08.jpg` | Portraits |
+| `event-01.jpg` (vertical), `event-02.jpg`, `event-03.jpg` (landscape) | Speaking & Events |
+| `community-01.jpg` | Business & Community |
+| `book-01.jpg` | The Book |
+
+To add more photos, or to add captions, edit `src/content/gallery.ts`. Each entry has a file, a category, a shape (`portrait`, `landscape` or `square`) and an optional caption. Only use captions with confirmed details. If a photo shows other people, make sure they are happy to appear on the website.
 
 ## 2. Book cover → `public/images/book-cover.jpg`
 Front cover only, flat (not a mockup), 2:3 ratio, min. 1200×1800. The site adds the 3D presentation and shadow itself.

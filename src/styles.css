@@ -127,7 +127,7 @@
 
   /* Buttons */
   .btn {
-    @apply relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-7 py-3 text-[0.75rem] font-semibold uppercase transition-colors duration-500;
+    @apply relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden whitespace-nowrap px-7 py-3 text-[0.75rem] font-semibold uppercase transition-colors duration-500;
     letter-spacing: 0.18em;
   }
   .btn-primary {

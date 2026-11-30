@@ -114,6 +114,11 @@ export const pages: Record<string, PageMeta> = {
       'The Blue Future: Grit, Growth, and the Giving Heart — the memoir of Dorothy “Dhottie” Osango, on resilience, the Power of Must and building a legacy beyond success.',
     schema: bookSchema,
   },
+  '/gallery': {
+    title: 'Gallery | Dorothy “Dhottie” Osango — Portraits, Events & Recognition',
+    description:
+      'Photographs of Dorothy “Dhottie” Osango: portraits, speaking and events, recognition from Liberty and the Association of Kenya Insurers, and moments from her businesses and book.',
+  },
   '/contact': {
     title: 'Contact Dorothy Osango | Advisory, Speaking & Enquiries',
     description:

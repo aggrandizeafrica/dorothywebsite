@@ -44,7 +44,7 @@ export function MediaImage({
   const file = item.src.split('/').pop()
 
   return (
-    <div className={cn('relative overflow-hidden', className)}>
+    <div className={cn(!/\b(absolute|fixed)\b/.test(className ?? '') && 'relative', 'overflow-hidden', className)}>
       {state !== 'loaded' && (
         <div
           className={cn(

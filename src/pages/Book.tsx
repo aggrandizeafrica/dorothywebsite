@@ -1,8 +1,9 @@
+import { Link } from 'react-router'
 import { media, videos } from '../content/media'
 import { site } from '../content/site'
 import { ButtonLink } from '../components/Button'
 import { BookCover } from '../components/BookCover'
-import { CTASection } from '../components/CTASection'
+import { EnquirySection } from '../components/EnquirySection'
 import { MediaImage } from '../components/MediaImage'
 import { Reveal } from '../components/Reveal'
 import { SectionIntro } from '../components/SectionIntro'
@@ -77,7 +78,7 @@ export default function Book() {
                     </ButtonLink>
                   ))
                 ) : (
-                  <ButtonLink to="/contact?topic=book">Enquire About the Book</ButtonLink>
+                  <ButtonLink to="#enquire">Enquire About the Book</ButtonLink>
                 )}
                 <ButtonLink to="/contact?topic=speaking" variant="outline">
                   Invite Dorothy to Speak
@@ -211,27 +212,19 @@ export default function Book() {
         </div>
       </section>
 
-      <CTASection
-        eyebrow="Book & Speaking Enquiries"
+      <EnquirySection
+        type="book"
+        eyebrow="Book & Media Enquiries"
         title={
           <>
-            Bring The Blue Future <span className="italic text-gold">to Your Audience.</span>
+            Bring The Blue Future <span className="accent">to Your Audience.</span>
           </>
         }
-        actions={
-          <>
-            <ButtonLink to="/contact?topic=book" variant="gold">
-              Book & Media Enquiries
-            </ButtonLink>
-            <ButtonLink to="/contact?topic=speaking" variant="outline-light">
-              Invite Dorothy to Speak
-            </ButtonLink>
-          </>
-        }
+        points={['Interviews and features', 'Book events and readings', 'Copies and review copies']}
       >
-        For book events, reading groups, interviews, media and speaking invitations, Dorothy would be glad to hear
-        from you.
-      </CTASection>
+        For media, book events and copies of the book, Dorothy’s team would be glad to hear from you. For speaking
+        invitations, visit <Link to="/leadership#enquire" className="underline decoration-gold underline-offset-4 hover:text-gold">Leadership &amp; Impact</Link>.
+      </EnquirySection>
     </>
   )
 }

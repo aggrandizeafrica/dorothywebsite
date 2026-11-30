@@ -1,7 +1,7 @@
 import { media } from '../content/media'
 import { ButtonLink } from '../components/Button'
 import { BrandLogo } from '../components/BrandLogo'
-import { CTASection } from '../components/CTASection'
+import { EnquirySection } from '../components/EnquirySection'
 import { MediaImage } from '../components/MediaImage'
 import { PageHero } from '../components/PageHero'
 import { Reveal } from '../components/Reveal'
@@ -54,7 +54,7 @@ export default function DhottieGlobal() {
         }
         actions={
           <>
-            <ButtonLink to="/contact?topic=branding">Let’s Elevate Your Brand</ButtonLink>
+            <ButtonLink to="#enquire">Let’s Elevate Your Brand</ButtonLink>
             <ButtonLink to="#services" variant="outline">
               What We Do
             </ButtonLink>
@@ -126,6 +126,27 @@ export default function DhottieGlobal() {
         </div>
       </section>
 
+      {/* Selected work */}
+      <section className="bg-white pt-24 md:pt-36">
+        <div className="container-x">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <SectionIntro eyebrow="Selected Work" title={<>Presence, <span className="accent">Made Visible.</span></>} />
+            </div>
+            <Reveal delay={1} className="lg:col-span-4 lg:col-start-9">
+              <p className="body-copy">A glimpse of the brands, events and corporate moments Dhottie Global helps bring to life.</p>
+            </Reveal>
+          </div>
+          <div className="mt-14 grid gap-6 sm:grid-cols-3">
+            {[media.dhottieProject1, media.dhottieProject2, media.dhottieProject3].map((m, i) => (
+              <Reveal key={m.src} delay={i} className={i === 1 ? 'sm:mt-16' : undefined}>
+                <MediaImage item={m} tone="light" className="aspect-[4/5]" />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Approach */}
       <section className="bg-white py-24 md:py-36">
         <div className="container-x grid items-center gap-14 lg:grid-cols-12">
@@ -149,21 +170,22 @@ export default function DhottieGlobal() {
         </div>
       </section>
 
-      <CTASection
+      <EnquirySection
+        type="branding"
         eyebrow="Excellence with Purpose"
         title={
           <>
-            Let’s Elevate <span className="italic text-gold">Your Brand.</span>
+            Let’s Elevate <span className="accent">Your Brand.</span>
           </>
         }
-        actions={
-          <ButtonLink to="/contact?topic=branding" variant="gold">
-            Start the Conversation
-          </ButtonLink>
-        }
+        points={[
+          'Brand positioning and visibility',
+          'Corporate presentation and excellence',
+          'Strategic brand development and corporate solutions',
+        ]}
       >
         Tell us about your business and where you want it to go — and let’s explore how Dhottie Global can help.
-      </CTASection>
+      </EnquirySection>
     </>
   )
 }

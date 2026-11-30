@@ -16,6 +16,7 @@ A bespoke, editorial personal-brand website for Dorothy “Dhottie” Osango: CE
 | `/blue-future` | Blue Future Insurance Agency: philosophy, who it serves, approach, FAQ, disclaimer |
 | `/dhottie-global` | Dhottie Global: branding and corporate solutions |
 | `/the-book` | *The Blue Future* memoir landing page |
+| `/gallery` | Filterable photo gallery with an accessible lightbox (Esc, ← →) |
 | `/contact` | Enquiry categories and a validated contact form (`/contact?topic=speaking` preselects a category) |
 
 ## Tech stack
@@ -54,7 +55,19 @@ To go live, the simplest option is [Formspree](https://formspree.io):
 1. Create a form and copy its endpoint (`https://formspree.io/f/xxxxxxx`).
 2. Set `VITE_CONTACT_ENDPOINT` to that URL and rebuild.
 
-Any service that accepts a JSON POST and returns a 2xx status will work, such as Basin, Getform or a serverless function. The payload contains `fullName`, `email`, `phone`, `organization`, `enquiryType`, `enquiryLabel`, `message` and `_subject`. A hidden honeypot field filters simple bots.
+Any service that accepts a JSON POST and returns a 2xx status will work, such as Basin, Getform or a serverless function. A hidden honeypot field filters simple bots.
+
+There is one form engine (`src/components/ContactForm.tsx`) driven by `src/content/enquiries.ts`. Each enquiry type adds its own questions:
+
+| Type | Where it appears | Extra questions |
+|---|---|---|
+| Financial protection & insurance | Blue Future page, Contact | Who it's for, preferred contact method |
+| Corporate branding & business solutions | Dhottie Global page, Contact | Area of interest, company website |
+| Speaking & mentorship | Leadership page, Contact | Event or organisation, format, date, location, audience size |
+| Book & media | The Book page, Contact | Request type, outlet, deadline |
+| General | Contact | None |
+
+Every submission includes `fullName`, `email`, `phone`, `organization`, `enquiryType`, `enquiryLabel`, `message` and `_subject`, plus the extra answers for that type. All forms post to the same endpoint, and the `enquiryLabel` and `_subject` fields say which form a message came from.
 
 ## Deployment
 

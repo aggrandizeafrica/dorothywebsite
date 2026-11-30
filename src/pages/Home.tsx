@@ -22,6 +22,7 @@ export default function Home() {
       <Ecosystem />
       <BookShowcase />
       <Speaking />
+      <Moments />
       <CTASection
         eyebrow="A Legacy Beyond Success"
         title={
@@ -507,6 +508,47 @@ function Speaking() {
             </Reveal>
           ))}
         </ol>
+      </div>
+    </section>
+  )
+}
+
+/* ----------------------------------------------------------- Moments */
+
+const moments = [
+  { item: media.candid, wrap: '', img: 'aspect-[3/4]' },
+  { item: media.corporateEvent, wrap: 'md:mt-14', img: 'aspect-[3/4]' },
+  { item: media.seatedPortrait, wrap: '', img: 'aspect-[3/4]' },
+  { item: media.fullLength, wrap: 'md:mt-14', img: 'aspect-[3/4]' },
+  { item: media.withBook, wrap: 'col-span-2 md:col-span-1', img: 'aspect-[4/3] md:aspect-[3/4]' },
+]
+
+function Moments() {
+  return (
+    <section className="bg-ivory py-24 md:py-32">
+      <div className="container-x">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <SectionIntro
+            eyebrow="Moments"
+            title={
+              <>
+                Behind the Story, <span className="accent">in Pictures.</span>
+              </>
+            }
+          />
+          <Reveal delay={2} className="shrink-0">
+            <ArrowLink to="/gallery">View the Gallery</ArrowLink>
+          </Reveal>
+        </div>
+        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6">
+          {moments.map((m, i) => (
+            <Reveal key={m.item.src} delay={i} className={m.wrap}>
+              <Link to="/gallery" className="group block overflow-hidden" aria-label="Open the gallery">
+                <MediaImage item={m.item} className={`zoom-on-hover ${m.img}`} />
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

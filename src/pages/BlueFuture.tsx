@@ -3,7 +3,7 @@ import { media } from '../content/media'
 import { disclaimer, site } from '../content/site'
 import { ButtonLink } from '../components/Button'
 import { BrandLogo } from '../components/BrandLogo'
-import { CTASection } from '../components/CTASection'
+import { EnquirySection } from '../components/EnquirySection'
 import { MediaImage } from '../components/MediaImage'
 import { PageHero } from '../components/PageHero'
 import { Reveal } from '../components/Reveal'
@@ -84,7 +84,7 @@ export default function BlueFuture() {
         }
         actions={
           <>
-            <ButtonLink to="/contact?topic=insurance" variant="gold">
+            <ButtonLink to="#enquire" variant="gold">
               Book a Conversation
             </ButtonLink>
             <ButtonLink to="#approach" variant="outline-light">
@@ -129,6 +129,21 @@ export default function BlueFuture() {
           </div>
           <Reveal delay={1} className="lg:col-span-5 lg:col-start-8">
             <MediaImage item={media.blueFutureAdvisory} className="aspect-[4/5]" />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* In the office */}
+      <section aria-label="Blue Future in pictures" className="bg-ivory pb-24 md:pb-36">
+        <div className="container-x grid gap-6 md:grid-cols-12">
+          <Reveal className="md:col-span-7">
+            <MediaImage item={media.blueFutureTeam} className="aspect-[3/2]" />
+          </Reveal>
+          <Reveal delay={1} className="md:col-span-5 md:mt-24">
+            <MediaImage item={media.blueFutureOffice} className="aspect-[4/5] md:aspect-[4/5]" />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink/60">
+              Trusted relationships are built in person — one conversation at a time.
+            </p>
           </Reveal>
         </div>
       </section>
@@ -266,21 +281,22 @@ export default function BlueFuture() {
         </div>
       </section>
 
-      <CTASection
+      <EnquirySection
+        type="insurance"
         eyebrow="Start with a Conversation"
         title={
           <>
-            Your Future Deserves <span className="italic text-gold">Thoughtful Protection.</span>
+            Your Future Deserves <span className="accent">Thoughtful Protection.</span>
           </>
         }
-        actions={
-          <ButtonLink to="/contact?topic=insurance" variant="gold">
-            Book a Conversation
-          </ButtonLink>
-        }
+        points={[
+          'A conversation to understand you — not a sales pitch',
+          'Plain-language guidance for individuals, families and businesses',
+          'A relationship that continues as your life changes',
+        ]}
       >
         Tell us a little about what matters to you, and the Blue Future team will be in touch.
-      </CTASection>
+      </EnquirySection>
     </>
   )
 }

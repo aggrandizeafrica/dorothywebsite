@@ -1,7 +1,7 @@
 import { honours, milestones, speakingTopics } from '../content/achievements'
 import { media, videos } from '../content/media'
 import { ButtonLink } from '../components/Button'
-import { CTASection } from '../components/CTASection'
+import { EnquirySection } from '../components/EnquirySection'
 import { MediaImage } from '../components/MediaImage'
 import { PageHero } from '../components/PageHero'
 import { Reveal } from '../components/Reveal'
@@ -57,7 +57,7 @@ export default function Leadership() {
         imagePosition="50% 50%"
         actions={
           <>
-            <ButtonLink to="/contact?topic=speaking" variant="gold">
+            <ButtonLink to="#enquire" variant="gold">
               Invite Dorothy to Speak
             </ButtonLink>
             <ButtonLink to="#milestones" variant="outline-light">
@@ -233,11 +233,23 @@ export default function Leadership() {
                 </ul>
               </Reveal>
               <Reveal delay={3} className="mt-10">
-                <ButtonLink to="/contact?topic=speaking">Invite Dorothy to Speak</ButtonLink>
+                <ButtonLink to="#enquire">Invite Dorothy to Speak</ButtonLink>
               </Reveal>
             </div>
             <Reveal delay={1} className="lg:col-span-7">
               <VideoEmbed video={videos.speakingReel} />
+            </Reveal>
+          </div>
+
+          <div className="mt-16 grid grid-cols-2 gap-4 md:mt-20 md:grid-cols-12 md:gap-6">
+            <Reveal className="col-span-2 md:col-span-6">
+              <MediaImage item={media.speaking} className="aspect-[3/2]" />
+            </Reveal>
+            <Reveal delay={1} className="md:col-span-3">
+              <MediaImage item={media.speaking2} className="aspect-[4/5]" />
+            </Reveal>
+            <Reveal delay={2} className="md:col-span-3">
+              <MediaImage item={media.speaking3} className="aspect-[4/5]" />
             </Reveal>
           </div>
 
@@ -251,7 +263,7 @@ export default function Leadership() {
             ))}
             <li className="on-dark flex flex-col justify-between bg-navy p-8 text-ivory md:p-10 lg:col-span-2">
               <p className="font-serif text-2xl italic leading-snug">Looking for a tailored session for your team?</p>
-              <ButtonLink to="/contact?topic=speaking" variant="gold" className="mt-8 self-start">
+              <ButtonLink to="#enquire" variant="gold" className="mt-8 self-start">
                 Enquire
               </ButtonLink>
             </li>
@@ -259,26 +271,18 @@ export default function Leadership() {
         </div>
       </section>
 
-      <CTASection
-        eyebrow="Excellence with Purpose"
+      <EnquirySection
+        type="speaking"
+        eyebrow="Invite Dorothy to Speak"
         title={
           <>
-            Bring the Power of Must <span className="italic text-gold">to Your Organisation.</span>
+            Bring the Power of Must <span className="accent">to Your Organisation.</span>
           </>
         }
-        actions={
-          <>
-            <ButtonLink to="/contact?topic=speaking" variant="gold">
-              Invite Dorothy to Speak
-            </ButtonLink>
-            <ButtonLink to="/about" variant="outline-light">
-              Read Her Story
-            </ButtonLink>
-          </>
-        }
+        points={['Keynotes and conference sessions', 'Panel conversations', 'Corporate team sessions', 'Mentorship and women’s leadership forums']}
       >
-        Keynotes, panels and team sessions on execution, resilience and leading with purpose.
-      </CTASection>
+        Share a few details about your event and audience, and Dorothy’s team will be in touch.
+      </EnquirySection>
     </>
   )
 }

@@ -37,6 +37,8 @@ const chapters: Chapter[] = [
         </p>
       </>
     ),
+    image: media.earlyCareer,
+    imageClass: 'aspect-[3/2]',
   },
   {
     id: 'breakthrough',
@@ -121,6 +123,8 @@ const chapters: Chapter[] = [
         </p>
       </>
     ),
+    image: media.blueFutureTeam,
+    imageClass: 'aspect-[3/2]',
   },
   {
     id: 'leader',
