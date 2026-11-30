@@ -16,7 +16,13 @@ export const personSchema: Record<string, unknown> = {
   '@type': 'Person',
   ...(personId && { '@id': personId, url: site.siteUrl }),
   name: 'Dorothy Osango',
-  alternateName: ['Dhottie Osango', 'Dorothy “Dhottie” Osango', 'Dorothy Dhottie Osango'],
+  alternateName: [
+    'Dhottie Osango',
+    'Dorothy “Dhottie” Osango',
+    'Dorothy Dhottie Osango',
+    'Dorothy Ajando Osango',
+    'Dorothy Osango Ajando',
+  ],
   jobTitle: 'CEO, Blue Future Insurance Agency and Dhottie Global',
   description:
     'Nairobi-based financial strategist, entrepreneur, award-winning sales leader and author of The Blue Future: Grit, Growth, and the Giving Heart.',
