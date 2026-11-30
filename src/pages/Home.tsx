@@ -87,7 +87,7 @@ function Hero() {
             <MediaImage
               item={media.heroPortrait}
               priority
-              position="50% 20%"
+              position="50% 10%"
               sizes="(min-width: 1024px) 480px, 90vw"
               className="relative aspect-[4/5] shadow-[0_50px_80px_-40px_rgb(10_29_49/0.45)]"
             />
@@ -137,7 +137,7 @@ function WomanBehind() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
           <div className="relative">
-            <MediaImage item={media.warmPortrait} className="aspect-[4/5] w-full" position="50% 25%" />
+            <MediaImage item={media.warmPortrait} className="aspect-[2/3] w-full" position="50% 40%" />
             <p className="absolute -bottom-6 right-6 bg-navy px-5 py-3 font-serif text-lg italic text-ivory md:-right-8">
               Grit · Growth · Purpose
             </p>

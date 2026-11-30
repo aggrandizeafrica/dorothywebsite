@@ -38,12 +38,18 @@ export const media = {
     'dorothy-warm-portrait.jpg',
     'A warm, natural portrait of Dorothy Osango',
     'Warm natural portrait',
-    'Vertical 4:5 · min. 1400 × 1750px',
+    'Vertical 2:3 · min. 1400 × 2100px',
   ),
   fullLength: img(
     'dorothy-full-length.jpg',
     'Full-length portrait of Dorothy Osango',
     'Full-length portrait',
+    'Vertical 2:3 · min. 1400 × 2100px',
+  ),
+  seatedPortrait: img(
+    'dorothy-seated-portrait.jpg',
+    'Dorothy Osango seated, in a navy suit',
+    'Seated full-length portrait',
     'Vertical 2:3 · min. 1400 × 2100px',
   ),
   speaking: img(
@@ -62,7 +68,7 @@ export const media = {
     'dorothy-candid.jpg',
     'A candid moment with Dorothy Osango',
     'Candid / lifestyle portrait',
-    'Vertical 4:5 · min. 1400 × 1750px',
+    'Vertical 2:3 · min. 1400 × 2100px',
   ),
   withBook: img(
     'dorothy-with-book.jpg',
@@ -100,9 +106,30 @@ export const media = {
     'Dhottie Global — brand work',
     'Landscape 3:2 · min. 2000 × 1333px',
   ),
-  award1: img('award-1.jpg', 'Award presented to Dorothy Osango', 'Award / certificate 1', 'Any orientation'),
-  award2: img('award-2.jpg', 'Award presented to Dorothy Osango', 'Award / certificate 2', 'Any orientation'),
-  award3: img('award-3.jpg', 'Award presented to Dorothy Osango', 'Award / certificate 3', 'Any orientation'),
+  certLiberty2018: img(
+    'certificate-liberty-2018.jpg',
+    'Liberty Certificate of Recognition presented to Dorothy Osango for outstanding performance during the 2018 Academy Contest',
+    'Liberty · 2018 Academy Contest',
+    'Certificate photo, upright',
+  ),
+  certAaya2018: img(
+    'certificate-aki-aaya-2018.jpg',
+    'Association of Kenya Insurers Certificate of Commendation, AKI Agents of the Year Awards 2018 Qualifier, awarded to Dorothy Osango',
+    'AKI Agents of the Year Awards 2018',
+    'Certificate photo, upright',
+  ),
+  certAki2019: img(
+    'certificate-aki-2019.jpg',
+    'Association of Kenya Insurers Awards 2019 Qualifier certificate presented to Dorothy Osango',
+    'AKI Awards 2019',
+    'Certificate photo, upright',
+  ),
+  certAki2021: img(
+    'certificate-aki-2021.jpg',
+    'Association of Kenya Insurers Awards 2021 Certificate of Commendation awarded to Dorothy Osango',
+    'AKI Awards 2021',
+    'Certificate photo, upright',
+  ),
 } satisfies Record<string, MediaItem>
 
 export type VideoItem = {

@@ -130,8 +130,9 @@ const chapters: Chapter[] = [
     body: (
       <>
         <p>
-          Her work has earned national recognition as a National Sales Star, an honour as a Woman of Excellence and
-          industry performance awards.
+          Her work has earned recognition as a National Sales Star and an honour as a Woman of Excellence. The
+          Association of Kenya Insurers commended her as a qualifier for its awards in 2018, 2019 and 2021, for
+          new business production in life assurance.
         </p>
         <p>
           Yet Dorothy measures leadership less by trophies than by resilience — the ability to keep going, keep
@@ -140,7 +141,7 @@ const chapters: Chapter[] = [
       </>
     ),
     image: media.fullLength,
-    imageClass: 'aspect-[4/5] sm:max-w-sm',
+    imageClass: 'aspect-[2/3] sm:max-w-sm',
   },
   {
     id: 'woman',
@@ -211,6 +212,7 @@ export default function About() {
           </p>
         }
         image={media.candid}
+        imageAspect="aspect-[2/3]"
       />
 
       {/* At a glance */}

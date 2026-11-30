@@ -23,17 +23,28 @@ export const honours: Honour[] = [
     description: 'Honoured for her leadership and the example she sets for others.',
   },
   {
-    title: 'Industry Performance Awards',
-    description: 'Recognised for sustained performance within financial services.',
+    title: 'AKI Agents of the Year Awards — Qualifier',
+    description:
+      'Certificate of Commendation for outstanding achievement in new business production in life assurance business.',
+    awardedBy: 'Association of Kenya Insurers',
+    year: '2018',
+  },
+  {
+    title: 'AKI Awards Qualifier — Life Assurance Business',
+    description: 'Qualified again in 2019 and 2021, receiving a Certificate of Commendation in 2021.',
+    awardedBy: 'Association of Kenya Insurers',
+    year: '2019 · 2021',
+  },
+  {
+    title: 'Liberty Academy Contest — Certificate of Recognition',
+    description: 'Recognised for outstanding performance during the 2018 Academy Contest.',
+    awardedBy: 'Liberty',
+    year: '2018',
   },
   {
     title: 'Record-Breaking Early Sales',
     description: 'Fifteen sales in her very first month set the pace for her career.',
     year: '2017',
-  },
-  {
-    title: 'Corporate Performance Milestones',
-    description: 'A track record of meeting — and continually raising — the standard.',
   },
 ]
 
@@ -58,6 +69,22 @@ export const milestones: Milestone[] = [
   {
     title: 'The Power of Must',
     description: 'The personal philosophy that turns intention into execution takes shape.',
+  },
+  {
+    when: '2018',
+    title: 'Recognised by Liberty and the AKI',
+    description:
+      'A Certificate of Recognition for outstanding performance in Liberty’s 2018 Academy Contest, and qualification for the AKI Agents of the Year Awards for new business production in life assurance.',
+  },
+  {
+    when: '2019',
+    title: 'AKI Awards Qualifier',
+    description: 'Qualifies for the Association of Kenya Insurers Awards in life assurance business.',
+  },
+  {
+    when: '2021',
+    title: 'AKI Awards Qualifier — again',
+    description: 'A Certificate of Commendation from the Association of Kenya Insurers, in a year themed “Flourishing in a Disruptive Environment”.',
   },
   {
     title: 'National Sales Star',

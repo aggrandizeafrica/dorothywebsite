@@ -25,7 +25,14 @@ export const personSchema: Record<string, unknown> = {
     { '@type': 'Organization', name: 'Blue Future Insurance Agency' },
     { '@type': 'Organization', name: 'Dhottie Global' },
   ],
-  award: ['National Sales Star', 'Woman of Excellence'],
+  award: [
+    'National Sales Star',
+    'Woman of Excellence',
+    'AKI Agents of the Year Awards (AAYA) 2018 Qualifier, Association of Kenya Insurers',
+    'AKI Awards 2019 Qualifier, Life Assurance Business',
+    'AKI Awards 2021 Qualifier, Life Assurance Business',
+    'Liberty Certificate of Recognition, 2018 Academy Contest',
+  ],
   knowsAbout: ['Insurance', 'Financial protection', 'Legacy planning', 'Sales leadership', 'Personal branding'],
   ...(site.socials.length > 0 && { sameAs: site.socials.map((s) => s.href) }),
 }

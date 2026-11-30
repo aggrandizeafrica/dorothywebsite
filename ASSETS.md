@@ -9,16 +9,19 @@ Export as high-quality JPG (sRGB, about 80% quality). Keep the long edge at 2400
 | Filename | Where it appears | Shape / guidance |
 |---|---|---|
 | `dorothy-hero-portrait.jpg` | Home hero (the most important image) | Vertical 4:5, min. 1600×2000. Professional executive portrait, eyes in the upper third, simple background. |
-| `dorothy-warm-portrait.jpg` | Home, "The Woman Behind the Blue Future" | Vertical 4:5. A warm, natural portrait, smiling and approachable. |
-| `dorothy-candid.jpg` | About page hero | Vertical 4:5. Candid or lifestyle portrait. |
-| `dorothy-full-length.jpg` | About, chapter VI "The Leader" | Vertical (shown 4:5). Confident full-length portrait. |
-| `dorothy-speaking.jpg` | Home speaking section, Leadership hero | Landscape 3:2 (cropped to 4:5 in the Leadership hero, so keep her centred). Speaking on stage or at an event. |
+| `dorothy-warm-portrait.jpg` | Home, "The Woman Behind the Blue Future" | Vertical 2:3 (full-length works well). A warm, natural portrait, smiling and approachable. |
+| `dorothy-candid.jpg` | About page hero | Vertical 2:3. Candid or lifestyle portrait. |
+| `dorothy-full-length.jpg` | About, chapter VI "The Leader" | Vertical 2:3. Confident full-length portrait. |
+| `dorothy-seated-portrait.jpg` | Leadership page hero | Vertical 2:3. Seated full-length portrait. |
+| `dorothy-speaking.jpg` | Home speaking section | Landscape 3:2. Speaking on stage or at an event. |
 | `dorothy-corporate-event.jpg` | About, chapter IV "The Journey" | Landscape 3:2. Corporate event or leadership moment. |
 | `dorothy-with-book.jpg` | About chapter VIII, The Book page | Vertical 4:5. Dorothy holding *The Blue Future*. |
 | `blue-future-advisory.jpg` | Blue Future page | Vertical 4:5 crop. Authentic advisory or team moment (no stock handshakes). |
 | `dhottie-global-work.jpg` | Dhottie Global page | Landscape 4:3. Brand or corporate work, events or the team. |
-| `award-1.jpg` | Leadership → Recognition | Vertical 4:5. Award, trophy or certificate. |
-| `award-2.jpg`, `award-3.jpg` | Leadership → Recognition | Landscape 16:9. Award, trophy or certificate. |
+| `certificate-liberty-2018.jpg` | Leadership → Recognition | Liberty Certificate of Recognition, 2018 Academy Contest. Upright, cropped to the certificate. |
+| `certificate-aki-aaya-2018.jpg` | Leadership → Recognition | AKI Agents of the Year Awards 2018 Qualifier |
+| `certificate-aki-2019.jpg` | Leadership → Recognition | AKI Awards 2019 Qualifier |
+| `certificate-aki-2021.jpg` | Leadership → Recognition | AKI Awards 2021 Certificate of Commendation |
 
 Focal point: portraits are cropped around 50% horizontally and 20–30% from the top. If a crop cuts off a face, adjust the `position` prop where that image is used (e.g. `position="50% 15%"`).
 
@@ -56,8 +59,8 @@ Nothing below has been invented. Each field stays hidden until it is filled in.
 - [ ] Book: publisher, year, ISBN, formats, page count, **where to buy** (purchase links replace the "Enquire About the Book" button). Adding an ISBN or publisher also switches on Book structured data for Google.
 
 **`src/content/achievements.ts`**
-- [ ] Year and awarding body for **National Sales Star**, **Woman of Excellence** and the **Industry Performance Awards** (`year`, `awardedBy`)
-- [ ] Exact names of the industry awards, if they should be listed individually
+- [x] Liberty 2018 Academy Contest and AKI 2018 / 2019 / 2021 recognition (added from the certificates)
+- [ ] Year and awarding body for **National Sales Star** and **Woman of Excellence** (`year`, `awardedBy`)
 - [ ] Years for the milestones (founding Blue Future, Dhottie Global, book publication), added as `when`
 
 **Copy to review with Dorothy**

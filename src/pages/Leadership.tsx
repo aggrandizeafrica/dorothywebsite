@@ -26,6 +26,13 @@ const practice = [
   { word: 'Serve', text: 'Measure success by the security and opportunity it creates for others.' },
 ]
 
+const certificates = [
+  { item: media.certLiberty2018, meta: 'Liberty · 2018', title: 'Certificate of Recognition — Academy Contest' },
+  { item: media.certAaya2018, meta: 'Association of Kenya Insurers · 2018', title: 'Agents of the Year Awards — Qualifier' },
+  { item: media.certAki2019, meta: 'Association of Kenya Insurers · 2019', title: 'AKI Awards — Life Assurance Qualifier' },
+  { item: media.certAki2021, meta: 'Association of Kenya Insurers · 2021', title: 'Certificate of Commendation' },
+]
+
 const formats = ['Keynotes', 'Panel conversations', 'Corporate team sessions', 'Mentorship & women’s forums']
 
 export default function Leadership() {
@@ -45,8 +52,9 @@ export default function Leadership() {
             leads. This is the philosophy behind the results.
           </p>
         }
-        image={media.speaking}
-        imagePosition="50% 40%"
+        image={media.seatedPortrait}
+        imageAspect="aspect-[2/3]"
+        imagePosition="50% 50%"
         actions={
           <>
             <ButtonLink to="/contact?topic=speaking" variant="gold">
@@ -181,19 +189,21 @@ export default function Leadership() {
               </ul>
             </Reveal>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
-              <MediaImage item={media.award1} tone="light" className="aspect-[4/5]" />
-            </Reveal>
-            <div className="grid gap-6 lg:col-span-7">
-              <Reveal delay={1}>
-                <MediaImage item={media.award2} tone="light" className="aspect-[16/9]" />
+          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {certificates.map((c, i) => (
+              <Reveal as="li" key={c.title} delay={i}>
+                <figure>
+                  <div className="bg-white p-3 shadow-[0_24px_40px_-28px_rgb(10_29_49/0.45)] ring-1 ring-navy/8">
+                    <MediaImage item={c.item} tone="light" fit="contain" className="aspect-[4/3] bg-white" />
+                  </div>
+                  <figcaption className="mt-5">
+                    <p className="text-[0.625rem] font-semibold uppercase tracking-[0.22em] text-gold-ink">{c.meta}</p>
+                    <p className="mt-2 font-serif text-xl leading-snug text-navy">{c.title}</p>
+                  </figcaption>
+                </figure>
               </Reveal>
-              <Reveal delay={2}>
-                <MediaImage item={media.award3} tone="light" className="aspect-[16/9]" />
-              </Reveal>
-            </div>
-          </div>
+            ))}
+          </ul>
         </div>
       </section>
 

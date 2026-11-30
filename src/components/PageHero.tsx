@@ -10,13 +10,15 @@ type Props = {
   lede: ReactNode
   image?: MediaItem
   imagePosition?: string
+  /** Tailwind aspect class for the hero image */
+  imageAspect?: string
   dark?: boolean
   actions?: ReactNode
   aside?: ReactNode
 }
 
 /** Editorial split hero used across inner pages. */
-export function PageHero({ eyebrow, title, lede, image, imagePosition, dark, actions, aside }: Props) {
+export function PageHero({ eyebrow, title, lede, image, imagePosition, imageAspect = 'aspect-[4/5]', dark, actions, aside }: Props) {
   return (
     <section
       className={cn(
@@ -54,7 +56,7 @@ export function PageHero({ eyebrow, title, lede, image, imagePosition, dark, act
                 aria-hidden="true"
                 className={cn('absolute -bottom-5 -right-5 left-8 top-8 border', dark ? 'border-gold/40' : 'border-gold/60')}
               />
-              <MediaImage item={image} priority position={imagePosition} className="relative aspect-[4/5]" />
+              <MediaImage item={image} priority position={imagePosition} className={cn('relative', imageAspect)} />
             </div>
           </Reveal>
         )}
