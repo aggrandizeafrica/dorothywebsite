@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react'
 import { media } from '../content/media'
+import { firstAvailable, hasImage } from '../content/available'
 import { disclaimer, site } from '../content/site'
 import { ButtonLink } from '../components/Button'
 import { BrandLogo } from '../components/BrandLogo'
@@ -8,6 +9,9 @@ import { MediaImage } from '../components/MediaImage'
 import { PageHero } from '../components/PageHero'
 import { Reveal } from '../components/Reveal'
 import { SectionIntro } from '../components/SectionIntro'
+
+/** Until an advisory photograph is added, Dorothy's navy-suit portrait stands in. */
+const advisoryImage = firstAvailable(media.blueFutureAdvisory, media.fullLength)
 
 const philosophy = [
   { title: 'Listen first', text: 'Every recommendation begins with understanding your life, your responsibilities and your goals.' },
@@ -127,26 +131,34 @@ export default function BlueFuture() {
               </p>
             </SectionIntro>
           </div>
-          <Reveal delay={1} className="lg:col-span-5 lg:col-start-8">
-            <MediaImage item={media.blueFutureAdvisory} className="aspect-[4/5]" />
-          </Reveal>
+          {advisoryImage && (
+            <Reveal variant="clip" delay={1} className="lg:col-span-5 lg:col-start-8">
+              <MediaImage item={advisoryImage} position="50% 20%" className="aspect-[4/5]" />
+            </Reveal>
+          )}
         </div>
       </section>
 
       {/* In the office */}
-      <section aria-label="Blue Future in pictures" className="bg-ivory pb-24 md:pb-36">
-        <div className="container-x grid gap-6 md:grid-cols-12">
-          <Reveal className="md:col-span-7">
-            <MediaImage item={media.blueFutureTeam} className="aspect-[3/2]" />
-          </Reveal>
-          <Reveal delay={1} className="md:col-span-5 md:mt-24">
-            <MediaImage item={media.blueFutureOffice} className="aspect-[4/5] md:aspect-[4/5]" />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink/60">
-              Trusted relationships are built in person — one conversation at a time.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      {(hasImage(media.blueFutureTeam) || hasImage(media.blueFutureOffice)) && (
+        <section aria-label="Blue Future in pictures" className="bg-ivory pb-24 md:pb-36">
+          <div className="container-x grid gap-6 md:grid-cols-12">
+            {hasImage(media.blueFutureTeam) && (
+              <Reveal variant="clip" className={hasImage(media.blueFutureOffice) ? 'md:col-span-7' : 'md:col-span-12'}>
+                <MediaImage item={media.blueFutureTeam} className="aspect-[3/2]" />
+              </Reveal>
+            )}
+            {hasImage(media.blueFutureOffice) && (
+              <Reveal variant="clip" delay={1} className={hasImage(media.blueFutureTeam) ? 'md:col-span-5 md:mt-24' : 'md:col-span-6'}>
+                <MediaImage item={media.blueFutureOffice} className="aspect-[4/5]" />
+                <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink/60">
+                  Trusted relationships are built in person — one conversation at a time.
+                </p>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Philosophy */}
       <section id="approach" className="scroll-mt-20 bg-white py-24 md:py-36">

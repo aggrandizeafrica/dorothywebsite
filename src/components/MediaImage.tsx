@@ -16,6 +16,8 @@ type Props = {
   sizes?: string
   /** Hide the descriptive placeholder text (for very small frames) */
   compact?: boolean
+  /** Soft rounded corners (default). Pass false for full-bleed or framed images. */
+  rounded?: boolean
 }
 
 /**
@@ -32,6 +34,7 @@ export function MediaImage({
   tone = 'dark',
   sizes,
   compact,
+  rounded = true,
 }: Props) {
   const ref = useRef<HTMLImageElement>(null)
   const [state, setState] = useState<'loading' | 'loaded' | 'missing'>('loading')
@@ -44,7 +47,14 @@ export function MediaImage({
   const file = item.src.split('/').pop()
 
   return (
-    <div className={cn(!/\b(absolute|fixed)\b/.test(className ?? '') && 'relative', 'overflow-hidden', className)}>
+    <div
+      className={cn(
+        !/\b(absolute|fixed)\b/.test(className ?? '') && 'relative',
+        'isolate overflow-hidden',
+        rounded && 'rounded-media',
+        className,
+      )}
+    >
       {state !== 'loaded' && (
         <div
           className={cn(

@@ -26,7 +26,7 @@ export function VideoEmbed({ video, className, tone = 'dark' }: { video: VideoIt
   const source = resolve(video.url)
 
   return (
-    <div className={cn('group relative aspect-video w-full overflow-hidden bg-navy-deep', className)}>
+    <div className={cn('group relative isolate aspect-video w-full overflow-hidden rounded-media bg-navy-deep', className)}>
       {playing && source ? (
         source.kind === 'file' ? (
           <video src={source.src} controls autoPlay playsInline className="absolute inset-0 h-full w-full bg-black" title={video.title} />
@@ -41,7 +41,7 @@ export function VideoEmbed({ video, className, tone = 'dark' }: { video: VideoIt
         )
       ) : (
         <>
-          <MediaImage item={video.poster} tone={tone} compact className="absolute inset-0" />
+          <MediaImage item={video.poster} tone={tone} compact rounded={false} className="absolute inset-0" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/20 to-transparent" />
           {source ? (
             <button

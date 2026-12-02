@@ -16,7 +16,7 @@ type Props = {
 export function EnquirySection({ type, eyebrow, title, children, points }: Props) {
   return (
     <section id="enquire" className="on-dark relative scroll-mt-16 overflow-hidden bg-navy-deep py-24 text-ivory md:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_50%_at_0%_0%,rgb(29_79_145/0.5),transparent_70%)]" />
+      <div aria-hidden="true" className="drift pointer-events-none absolute -left-[15%] -top-[25%] h-[70vh] w-[70vh] rounded-full bg-royal/40 blur-[120px]" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
       <div className="container-x relative grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">

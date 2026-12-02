@@ -6,7 +6,7 @@ import { cn } from '../lib/cn'
 import { Monogram } from './Monogram'
 
 /** Routes whose hero is navy — the header starts in its light-on-dark state there. */
-const DARK_HERO_ROUTES = ['/leadership', '/blue-future']
+const DARK_HERO_ROUTES = ['/', '/leadership', '/blue-future']
 
 export function Header() {
   const { pathname } = useLocation()
@@ -79,12 +79,20 @@ export function Header() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-editorial)]',
-          scrolled && !open && 'bg-ivory/92 shadow-[0_1px_0_rgb(16_43_70/0.08)] backdrop-blur-md',
-          hidden && !open && '-translate-y-full',
+          hidden && !open && '-translate-y-[130%]',
           open && 'bg-navy-deep',
         )}
       >
-        <div className="container-x flex h-20 items-center justify-between gap-6 md:h-24">
+        <div className="container-x">
+        {/* Once scrolled, the bar floats as a frosted pill */}
+        <div
+          className={cn(
+            'flex items-center justify-between gap-6 transition-[height,margin,padding,background-color,box-shadow,border-radius] duration-500 ease-[var(--ease-editorial)]',
+            scrolled && !open
+              ? '-mx-2 mt-3 h-16 rounded-full bg-ivory/80 pl-4 pr-2 shadow-[0_18px_40px_-24px_rgb(10_29_49/0.45)] ring-1 ring-navy/10 backdrop-blur-xl backdrop-saturate-150 sm:-mx-4 sm:pl-6 md:h-[4.5rem]'
+              : 'h-20 md:h-24',
+          )}
+        >
           <Link
             to="/"
             className={cn(
@@ -134,7 +142,7 @@ export function Header() {
           <div className="flex items-center gap-3">
             <Link
               to="/contact"
-              className={cn('btn hidden min-h-11 px-5 md:inline-flex', light ? 'btn-outline-light' : 'btn-primary', open && 'md:hidden')}
+              className={cn('btn hidden min-h-11 px-6 md:inline-flex', light ? 'btn-outline-light' : 'btn-primary', open && 'md:hidden')}
             >
               Connect with Dorothy
             </Link>
@@ -153,6 +161,7 @@ export function Header() {
               {open ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
             </button>
           </div>
+        </div>
         </div>
       </header>
 

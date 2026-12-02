@@ -26,10 +26,12 @@ type Props = {
   /** Stagger step (each step ≈ 110ms) */
   delay?: number
   as?: 'div' | 'li' | 'section' | 'span'
+  /** up: fade and rise · clip: image wipes open from below · lines: each `.line` slides up in turn */
+  variant?: 'up' | 'clip' | 'lines'
 }
 
 /** Gently fades content up as it scrolls into view. Respects prefers-reduced-motion via CSS. */
-export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: Props) {
+export function Reveal({ children, className, delay = 0, as: Tag = 'div', variant = 'up' }: Props) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: Prop
   return (
     <Tag
       ref={ref as any}
-      className={cn('reveal', className)}
+      className={cn('reveal', variant !== 'up' && `reveal-${variant}`, className)}
       style={{ '--d': delay } as CSSProperties}
     >
       {children}

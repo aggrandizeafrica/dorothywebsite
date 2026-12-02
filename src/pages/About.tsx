@@ -7,6 +7,7 @@ import { MediaImage } from '../components/MediaImage'
 import { PageHero } from '../components/PageHero'
 import { Reveal } from '../components/Reveal'
 import { cn } from '../lib/cn'
+import { hasImage } from '../content/available'
 
 type Chapter = {
   id: string
@@ -287,8 +288,8 @@ export default function About() {
                     </figure>
                   </Reveal>
                 )}
-                {c.image && (
-                  <Reveal delay={2} className="mt-12">
+                {hasImage(c.image) && (
+                  <Reveal variant="clip" delay={2} className="mt-12">
                     <MediaImage item={c.image} className={cn('w-full', c.imageClass)} />
                   </Reveal>
                 )}

@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { media } from '../content/media'
 import { cn } from '../lib/cn'
+import { hasImage } from '../content/available'
 
 /**
  * Book presented as a subtle 3D object. Uses /images/book-cover.jpg when
- * available; otherwise a typographic stand-in that is clearly labelled.
+ * available; otherwise a typographic design of the title stands in.
  */
-export function BookCover({ className, showNote = true }: { className?: string; showNote?: boolean }) {
+export function BookCover({ className }: { className?: string }) {
   const ref = useRef<HTMLImageElement>(null)
-  const [state, setState] = useState<'loading' | 'loaded' | 'missing'>('loading')
   const item = media.bookCover
+  const [state, setState] = useState<'loading' | 'loaded' | 'missing'>(hasImage(item) ? 'loading' : 'missing')
 
   useEffect(() => {
     const img = ref.current
@@ -36,7 +37,7 @@ export function BookCover({ className, showNote = true }: { className?: string; 
           {state !== 'loaded' && (
             <div
               role="img"
-              aria-label={item.alt}
+              aria-label="The Blue Future: Grit, Growth, and the Giving Heart, by Dorothy “Dhottie” Osango"
               className="placeholder-dark absolute inset-0 flex flex-col justify-between p-7 text-ivory"
             >
               <div className="placeholder-lines absolute inset-0" />
@@ -61,11 +62,6 @@ export function BookCover({ className, showNote = true }: { className?: string; 
           )}
         </div>
       </div>
-      {showNote && state === 'missing' && (
-        <figcaption className="mt-8 text-center text-[0.625rem] font-semibold uppercase tracking-[0.22em] text-slate">
-          Cover placeholder · add images/book-cover.jpg
-        </figcaption>
-      )}
     </figure>
   )
 }

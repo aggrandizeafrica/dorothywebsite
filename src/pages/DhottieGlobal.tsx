@@ -1,4 +1,5 @@
 import { media } from '../content/media'
+import { firstAvailable, hasImage, onlyAvailable } from '../content/available'
 import { ButtonLink } from '../components/Button'
 import { BrandLogo } from '../components/BrandLogo'
 import { EnquirySection } from '../components/EnquirySection'
@@ -6,6 +7,11 @@ import { MediaImage } from '../components/MediaImage'
 import { PageHero } from '../components/PageHero'
 import { Reveal } from '../components/Reveal'
 import { SectionIntro } from '../components/SectionIntro'
+
+const work = onlyAvailable([media.dhottieProject1, media.dhottieProject2, media.dhottieProject3])
+
+/** Until a brand-work photograph is added, a portrait of Dorothy stands in. */
+const approachImage = firstAvailable(media.dhottieGlobalWork, media.candid)
 
 const services = [
   {
@@ -127,6 +133,7 @@ export default function DhottieGlobal() {
       </section>
 
       {/* Selected work */}
+      {work.length > 0 && (
       <section className="bg-white pt-24 md:pt-36">
         <div className="container-x">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -137,22 +144,30 @@ export default function DhottieGlobal() {
               <p className="body-copy">A glimpse of the brands, events and corporate moments Dhottie Global helps bring to life.</p>
             </Reveal>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-3">
-            {[media.dhottieProject1, media.dhottieProject2, media.dhottieProject3].map((m, i) => (
-              <Reveal key={m.src} delay={i} className={i === 1 ? 'sm:mt-16' : undefined}>
+          <div className={`mt-14 grid gap-6 ${['', 'sm:grid-cols-2', 'sm:grid-cols-2', 'sm:grid-cols-3'][work.length]}`}>
+            {work.map((m, i) => (
+              <Reveal key={m.src} variant="clip" delay={i} className={i === 1 ? 'sm:mt-16' : undefined}>
                 <MediaImage item={m} tone="light" className="aspect-[4/5]" />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
+      )}
 
       {/* Approach */}
       <section className="bg-white py-24 md:py-36">
         <div className="container-x grid items-center gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <MediaImage item={media.dhottieGlobalWork} tone="light" className="aspect-[4/3]" />
-          </Reveal>
+          {approachImage && (
+            <Reveal variant="clip" className="lg:col-span-6">
+              <MediaImage
+                item={approachImage}
+                tone="light"
+                position="50% 20%"
+                className={hasImage(media.dhottieGlobalWork) ? 'aspect-[4/3]' : 'aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]'}
+              />
+            </Reveal>
+          )}
           <div className="lg:col-span-5 lg:col-start-8">
             <SectionIntro eyebrow="The Approach" title="Discover. Define. Elevate." />
             <ol className="mt-10">

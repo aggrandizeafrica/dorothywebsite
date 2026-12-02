@@ -1,12 +1,17 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Expand } from 'lucide-react'
-import { gallery, galleryCategories, type GalleryCategory } from '../content/gallery'
+import { gallery as allItems, galleryCategories, type GalleryCategory } from '../content/gallery'
+import { hasImage } from '../content/available'
 import { ButtonLink } from '../components/Button'
 import { CTASection } from '../components/CTASection'
 import { Lightbox } from '../components/Lightbox'
 import { MediaImage } from '../components/MediaImage'
 import { Reveal } from '../components/Reveal'
 import { cn } from '../lib/cn'
+
+/** Only photographs that have been added are shown; empty categories are left out. */
+const gallery = allItems.filter((g) => hasImage(g.item))
+const categories = galleryCategories.filter((c) => gallery.some((g) => g.category === c))
 
 const shapeClass = { portrait: 'aspect-[4/5]', landscape: 'aspect-[3/2]', square: 'aspect-square' }
 
@@ -39,8 +44,9 @@ export default function Gallery() {
 
       <section className="bg-ivory pb-24 md:pb-36">
         <div className="container-x">
-          <div role="group" aria-label="Filter photos by category" className="-mx-5 flex gap-2 overflow-x-auto border-y border-navy/12 px-5 py-4 sm:mx-0 sm:flex-wrap sm:px-0">
-            {(['All', ...galleryCategories] as const).map((c) => {
+          {categories.length > 1 && (
+          <div role="group" aria-label="Filter photos by category" className="-mx-5 flex gap-2 overflow-x-auto px-5 py-2 sm:mx-0 sm:flex-wrap sm:px-0">
+            {(['All', ...categories] as const).map((c) => {
               const n = c === 'All' ? gallery.length : gallery.filter((g) => g.category === c).length
               return (
                 <button
@@ -49,7 +55,7 @@ export default function Gallery() {
                   aria-pressed={filter === c}
                   onClick={() => setFilter(c)}
                   className={cn(
-                    'shrink-0 px-4 py-2 text-xs font-medium tracking-wide transition-colors',
+                    'shrink-0 rounded-full px-5 py-2.5 text-xs font-medium tracking-wide transition-colors',
                     filter === c ? 'bg-navy text-ivory' : 'text-navy/70 hover:bg-white hover:text-navy',
                   )}
                 >
@@ -58,6 +64,7 @@ export default function Gallery() {
               )
             })}
           </div>
+          )}
 
           <ul className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
             {items.map((g, i) => (
@@ -66,7 +73,7 @@ export default function Gallery() {
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
-                    className="group relative block w-full overflow-hidden text-left"
+                    className="group relative block w-full overflow-hidden rounded-media text-left"
                     aria-label={`View larger: ${g.caption ?? g.item.alt}`}
                   >
                     <MediaImage

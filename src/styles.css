@@ -24,6 +24,10 @@
   --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-media: 1.5rem;
+  --radius-card: 2rem;
 }
 
 @layer base {
@@ -79,20 +83,21 @@
 
   .display {
     @apply font-serif font-medium text-navy;
-    font-size: clamp(2.75rem, 6.2vw, 5.9rem);
-    line-height: 0.98;
-    letter-spacing: -0.015em;
+    font-size: clamp(3rem, 7.2vw, 7.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.028em;
   }
   .h-section {
     @apply font-serif font-medium text-navy;
-    font-size: clamp(2.25rem, 4.4vw, 4rem);
-    line-height: 1.04;
-    letter-spacing: -0.01em;
+    font-size: clamp(2.4rem, 5vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.022em;
   }
   .h-card {
     @apply font-serif font-medium text-navy;
-    font-size: clamp(1.65rem, 2.4vw, 2.25rem);
-    line-height: 1.1;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.012em;
   }
   .on-dark .display,
   .on-dark .h-section,
@@ -127,14 +132,20 @@
 
   /* Buttons */
   .btn {
-    @apply relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden whitespace-nowrap px-7 py-3 text-[0.75rem] font-semibold uppercase transition-colors duration-500;
+    @apply relative inline-flex min-h-13 items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-8 py-3 text-[0.75rem] font-semibold uppercase transition-[color,background-color,border-color,box-shadow,transform] duration-500;
     letter-spacing: 0.18em;
   }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
   .btn-primary {
-    @apply bg-navy text-ivory hover:bg-royal;
+    @apply bg-navy text-ivory hover:bg-royal hover:shadow-[0_18px_30px_-16px_rgb(29_79_145/0.7)];
   }
   .btn-gold {
-    @apply bg-gold text-navy-deep hover:bg-ivory;
+    @apply bg-gold text-navy-deep hover:bg-ivory hover:shadow-[0_18px_30px_-16px_rgb(197_164_109/0.8)];
   }
   .btn-outline {
     @apply border border-navy/30 text-navy hover:border-navy hover:bg-navy hover:text-ivory;
@@ -233,6 +244,86 @@
   animation: menu-in 0.7s var(--ease-editorial) both;
 }
 
+/* Image wipe: the frame opens upward as it enters the viewport */
+/* (the clip sits on the child: a fully clipped element never counts as "in view") */
+.js .reveal-clip {
+  opacity: 1;
+  transform: none;
+}
+.js .reveal-clip > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0) * 110ms);
+}
+.js .reveal-clip.is-in > * {
+  clip-path: inset(0 0 0 0);
+}
+.js .reveal-clip .media-img {
+  transform: scale(1.18);
+  transition:
+    opacity 0.6s var(--ease-editorial),
+    transform 2s var(--ease-out-expo);
+}
+.js .reveal-clip.is-in .media-img.is-loaded {
+  transform: none;
+}
+
+/* Headline lines slide up one after another */
+.reveal-lines .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.reveal-lines .line > span {
+  display: inline-block;
+}
+.js .reveal-lines {
+  opacity: 1;
+  transform: none;
+}
+.js .reveal-lines .line > span {
+  transform: translate3d(0, 110%, 0);
+  transition: transform 1.2s var(--ease-out-expo);
+}
+.js .reveal-lines.is-in .line > span {
+  transform: none;
+}
+.js .reveal-lines .line:nth-child(2) > span { transition-delay: 0.12s; }
+.js .reveal-lines .line:nth-child(3) > span { transition-delay: 0.24s; }
+.js .reveal-lines .line:nth-child(4) > span { transition-delay: 0.36s; }
+
+/* Endless ribbon */
+.marquee-track {
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.spin-slow {
+  animation: spin 28s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Slow ambient drift for glow fields */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.08); }
+}
+.drift {
+  animation: drift 18s ease-in-out infinite;
+}
+
 /* FAQ disclosure */
 details > summary {
   list-style: none;
@@ -249,15 +340,26 @@ details[open] .faq-icon {
     scroll-behavior: auto;
   }
   .js .reveal,
-  .js .media-img {
+  .js .media-img,
+  .js .reveal-clip,
+  .js .reveal-clip > *,
+  .js .reveal-clip .media-img,
+  .js .reveal-lines .line > span {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
   .zoom-on-hover,
-  .menu-item-in {
+  .menu-item-in,
+  .marquee-track,
+  .spin-slow,
+  .drift {
     transition: none;
     animation: none;
+  }
+  .btn:hover {
+    transform: none;
   }
   *,
   *::before,

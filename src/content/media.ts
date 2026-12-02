@@ -2,11 +2,12 @@
  * PHOTOGRAPHY, LOGOS & VIDEO
  *
  * Images: drop files into /public/images using EXACTLY the filenames below.
- * The website detects them automatically — no code changes needed. Until a
- * file exists, an elegant labelled placeholder is shown in its place.
+ * The website detects them automatically at build time — no code changes
+ * needed. Until a file exists its slot is hidden, or an existing portrait
+ * stands in (see src/content/available.ts).
  *
  * Videos: paste a YouTube or Vimeo link (or a direct .mp4 URL) into `url`.
- * While `url` is empty, a "film coming soon" placeholder is shown.
+ * While `url` is empty, the video's section is hidden.
  *
  * See ASSETS.md for the full brief, sizes and crop guidance.
  */

@@ -10,6 +10,8 @@ import { MediaImage } from '../components/MediaImage'
 import { Reveal } from '../components/Reveal'
 import { SectionIntro } from '../components/SectionIntro'
 import { VideoEmbed } from '../components/VideoEmbed'
+import { CountUp, Marquee, Parallax, SpinBadge } from '../components/Motion'
+import { hasImage, hasVideo, onlyAvailable } from '../content/available'
 
 export default function Home() {
   return (
@@ -18,7 +20,7 @@ export default function Home() {
       <WomanBehind />
       <Recognition />
       <PowerOfMust />
-      <InHerOwnWords />
+      {hasVideo(videos.introduction) && <InHerOwnWords />}
       <Ecosystem />
       <BookShowcase />
       <Speaking />
@@ -44,80 +46,104 @@ export default function Home() {
 
 /* ---------------------------------------------------------------- Hero */
 
-const identities = ['Financial Strategist', 'Entrepreneur', 'Award-Winning Sales Leader', 'Author']
+const identities = [
+  'Financial Strategist',
+  'Entrepreneur',
+  'Award-Winning Sales Leader',
+  'Author',
+  'CEO, Blue Future Insurance Agency',
+  'CEO, Dhottie Global',
+]
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ivory pb-14 pt-28 md:pb-20 md:pt-36 lg:pt-40">
-      {/* soft tonal field behind the portrait */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 right-0 hidden w-[42%] bg-gradient-to-b from-mist to-ivory-dark/60 lg:block"
-      />
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-7 lg:pr-6">
+    <section className="on-dark relative isolate flex flex-col overflow-hidden bg-navy-deep text-ivory lg:min-h-[100svh]">
+      {/* ambient light */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="drift absolute -left-[20%] -top-[30%] h-[80vh] w-[80vh] rounded-full bg-royal/40 blur-[120px]" />
+        <div className="drift absolute -bottom-[30%] left-[30%] h-[60vh] w-[60vh] rounded-full bg-gold/10 blur-[120px] [animation-delay:-9s]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgb(248_246_241/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(248_246_241/0.03)_1px,transparent_1px)] bg-[size:88px_88px] [mask-image:radial-gradient(70%_70%_at_30%_40%,black,transparent)]" />
+      </div>
+
+      <div className="container-x relative flex flex-1 items-center pb-12 pt-32 md:pt-40 lg:pb-36 lg:pt-36">
+        <div className="relative z-10 w-full lg:w-[56%] lg:pr-10">
           <Reveal>
             <p className="eyebrow">Leadership. Financial Security. Purpose.</p>
           </Reveal>
-          <Reveal delay={1}>
-            <h1 className="display mt-7">
-              Some Women Build Careers.
-              <br />
-              <span className="accent">Others Build Legacies.</span>
+          <Reveal variant="lines" className="mt-8">
+            <h1
+              className="font-serif font-medium text-ivory"
+              style={{ fontSize: 'clamp(3.1rem, 6.4vw, 7.5rem)', lineHeight: 0.92, letterSpacing: '-0.03em' }}
+            >
+              <span className="line"><span>Some Women</span></span>
+              <span className="line"><span>Build Careers.</span></span>
+              <span className="line"><span className="italic text-gold">Others Build</span></span>
+              <span className="line"><span className="italic text-gold">Legacies.</span></span>
             </h1>
           </Reveal>
-          <Reveal delay={2}>
-            <p className="lede mt-8 max-w-xl">
+          <Reveal delay={4}>
+            <p className="mt-9 max-w-xl text-[1.0625rem] leading-[1.8] text-ivory/75 md:text-lg">
               Meet Dorothy ‘Dhottie’ Osango — financial strategist, entrepreneur, award-winning sales leader and
               author, driven by a commitment to protect what matters and build futures that endure.
             </p>
           </Reveal>
-          <Reveal delay={3}>
+          <Reveal delay={5}>
             <div className="mt-11 flex flex-col gap-4 sm:flex-row">
-              <ButtonLink to="/about">Discover Dorothy’s Story</ButtonLink>
-              <ButtonLink to="/blue-future" variant="outline">
+              <ButtonLink to="/about" variant="gold">
+                Discover Dorothy’s Story
+              </ButtonLink>
+              <ButtonLink to="/blue-future" variant="outline-light">
                 Explore Blue Future
               </ButtonLink>
             </div>
           </Reveal>
         </div>
-
-        <Reveal delay={2} className="lg:col-span-5">
-          <div className="relative mx-auto max-w-[480px] lg:mr-0">
-            <div aria-hidden="true" className="absolute -right-2 -top-3 bottom-10 left-10 border border-gold/60 md:-right-6 md:-top-6" />
-            <MediaImage
-              item={media.heroPortrait}
-              priority
-              position="50% 10%"
-              sizes="(min-width: 1024px) 480px, 90vw"
-              className="relative aspect-[4/5] shadow-[0_50px_80px_-40px_rgb(10_29_49/0.45)]"
-            />
-            <div className="relative -mt-14 ml-6 mr-10 bg-ivory px-6 py-5 shadow-[0_20px_40px_-24px_rgb(10_29_49/0.35)] sm:absolute sm:-left-10 sm:bottom-10 sm:m-0 sm:max-w-[270px]">
-              <p className="font-serif text-xl leading-tight text-navy">Dorothy “Dhottie” Osango</p>
-              <p className="mt-2 text-[0.6875rem] leading-relaxed text-slate">
-                CEO, Blue Future Insurance Agency
-                <br />
-                CEO, Dhottie Global · Nairobi, Kenya
-              </p>
-            </div>
-          </div>
-        </Reveal>
       </div>
 
-      <div className="container-x relative mt-16 md:mt-24">
-        <ul className="grid grid-cols-2 border-t border-navy/12 md:grid-cols-4">
-          {identities.map((label, i) => (
-            <Reveal
-              as="li"
-              key={label}
-              delay={i}
-              className="flex items-baseline gap-3 border-navy/12 py-5 pr-4 max-md:[&:nth-child(odd)]:border-r md:border-r md:px-6 md:first:pl-0 md:last:border-r-0 max-md:[&:nth-child(even)]:pl-5"
-            >
-              <span className="text-[0.625rem] font-semibold tracking-[0.2em] text-gold-ink">0{i + 1}</span>
-              <span className="font-serif text-lg leading-tight text-navy md:text-xl">{label}</span>
-            </Reveal>
-          ))}
-        </ul>
+      {/* Portrait: in flow on small screens, a tall full-bleed panel on large ones */}
+      <div className="relative px-5 pb-14 sm:px-8 lg:absolute lg:bottom-[6.5rem] lg:right-0 lg:top-28 lg:w-[42%] lg:p-0">
+        <Reveal variant="clip" delay={2} className="relative h-full">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-media sm:aspect-[5/4] lg:aspect-auto lg:h-full lg:rounded-none lg:rounded-l-[3rem]">
+            <Parallax speed={-0.06} className="absolute inset-x-0 -inset-y-[8%]">
+              <MediaImage
+                item={media.heroPortrait}
+                priority
+                rounded={false}
+                position="50% 18%"
+                sizes="(min-width: 1024px) 42vw, 92vw"
+                className="absolute inset-0"
+              />
+            </Parallax>
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
+          </div>
+        </Reveal>
+
+        <Reveal delay={5} className="absolute bottom-20 left-9 sm:left-12 lg:bottom-10 lg:-left-16">
+          <div className="rounded-2xl bg-ivory/85 px-6 py-5 text-navy shadow-[0_30px_60px_-30px_rgb(10_29_49/0.7)] ring-1 ring-white/60 backdrop-blur-xl">
+            <p className="font-serif text-xl leading-tight">Dorothy “Dhottie” Osango</p>
+            <p className="mt-2 text-[0.6875rem] leading-relaxed text-slate">
+              CEO, Blue Future Insurance Agency
+              <br />
+              CEO, Dhottie Global · Nairobi, Kenya
+            </p>
+          </div>
+        </Reveal>
+
+        <SpinBadge
+          text="Building Futures · Protecting Legacies · "
+          className="absolute -left-14 top-[18%] hidden w-32 rounded-full bg-navy-deep text-gold xl:block"
+        >
+          <span className="font-serif text-2xl italic text-ivory">DO</span>
+        </SpinBadge>
+      </div>
+
+      {/* Ribbon of titles */}
+      <div className="relative border-t border-ivory/10 bg-navy-deep/60 py-6 backdrop-blur-sm lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[6.5rem] lg:py-0">
+        <Marquee
+          items={identities}
+          className="h-full items-center"
+          itemClassName="font-serif text-2xl italic text-ivory/80 md:text-[2.1rem]"
+        />
       </div>
     </section>
   )
@@ -136,10 +162,10 @@ function WomanBehind() {
   return (
     <section className="bg-white py-24 md:py-36">
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
+        <Reveal variant="clip" className="lg:col-span-5">
           <div className="relative">
             <MediaImage item={media.warmPortrait} className="aspect-[2/3] w-full" position="50% 40%" />
-            <p className="absolute -bottom-6 right-6 bg-navy px-5 py-3 font-serif text-lg italic text-ivory md:-right-8">
+            <p className="absolute -bottom-6 right-6 rounded-full bg-navy px-6 py-3 font-serif text-lg italic text-ivory shadow-[0_20px_40px_-20px_rgb(10_29_49/0.6)] md:-right-8">
               Grit · Growth · Purpose
             </p>
           </div>
@@ -213,11 +239,15 @@ function Recognition() {
 
           <div className="mt-14 grid grid-cols-2 gap-8 border-t border-ivory/15 pt-10">
             <Reveal>
-              <p className="big-numeral text-[5.5rem] md:text-[7rem]">15</p>
+              <p className="big-numeral text-[5.5rem] md:text-[7rem]">
+                <CountUp value={15} />
+              </p>
               <p className="mt-4 max-w-[14rem] text-sm leading-relaxed text-ivory/70">sales in her very first month in insurance.</p>
             </Reveal>
             <Reveal delay={1}>
-              <p className="big-numeral text-[5.5rem] md:text-[7rem]">2017</p>
+              <p className="big-numeral text-[5.5rem] md:text-[7rem]">
+                <CountUp value={2017} />
+              </p>
               <p className="mt-4 max-w-[14rem] text-sm leading-relaxed text-ivory/70">the year her insurance career began, at Liberty.</p>
             </Reveal>
           </div>
@@ -364,7 +394,7 @@ function Ecosystem() {
           <Reveal>
             <Link
               to="/blue-future"
-              className="on-dark group relative flex h-full min-h-[34rem] flex-col overflow-hidden bg-navy p-8 text-ivory md:p-12"
+              className="on-dark group relative flex h-full min-h-[34rem] flex-col overflow-hidden rounded-card bg-navy p-8 text-ivory transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:shadow-[0_40px_80px_-40px_rgb(10_29_49/0.7)] md:p-12"
             >
               <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_70%_at_100%_0%,rgb(29_79_145/0.75),transparent_70%)]" />
               <div aria-hidden="true" className="absolute -bottom-32 -right-32 h-80 w-80 rounded-full border border-ivory/10" />
@@ -390,11 +420,11 @@ function Ecosystem() {
           <Reveal delay={1}>
             <Link
               to="/dhottie-global"
-              className="group relative flex h-full min-h-[34rem] flex-col overflow-hidden border border-gold/40 bg-ivory p-8 md:p-12"
+              className="group relative flex h-full min-h-[34rem] flex-col overflow-hidden rounded-card border border-gold/40 bg-ivory p-8 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:shadow-[0_40px_80px_-40px_rgb(138_106_53/0.55)] md:p-12"
             >
               <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(70%_60%_at_100%_0%,rgb(197_164_109/0.22),transparent_70%)]" />
-              <div aria-hidden="true" className="absolute right-10 top-0 h-full w-px bg-gold/30" />
-              <div aria-hidden="true" className="absolute right-16 top-0 h-full w-px bg-gold/15" />
+              <div aria-hidden="true" className="absolute inset-y-12 right-10 w-px bg-gold/30" />
+              <div aria-hidden="true" className="absolute inset-y-16 right-16 w-px bg-gold/15" />
               <div className="relative flex items-start justify-between">
                 <BrandLogo item={media.dhottieGlobalLogo} wordmark="Dhottie Global" sub="Brand · Corporate Solutions" />
                 <ArrowUpRight className="h-6 w-6 text-gold-ink transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.2} aria-hidden="true" />
@@ -426,7 +456,7 @@ function BookShowcase() {
       <div className="container-x grid items-center gap-16 lg:grid-cols-12">
         <Reveal className="order-2 lg:order-1 lg:col-span-5">
           <div className="relative py-6">
-            <div aria-hidden="true" className="absolute inset-x-6 bottom-0 top-12 bg-mist" />
+            <div aria-hidden="true" className="absolute inset-x-6 bottom-0 top-12 rounded-card bg-mist" />
             <BookCover className="relative" />
           </div>
         </Reveal>
@@ -483,9 +513,11 @@ function Speaking() {
               Dorothy welcomes invitations from organisations, conferences and corporate teams looking for
               practical, honest conversations about execution, resilience and purpose.
             </SectionIntro>
-            <Reveal delay={2} className="mt-10 hidden lg:block">
-              <MediaImage item={media.speaking} className="aspect-[3/2]" />
-            </Reveal>
+            {hasImage(media.speaking) && (
+              <Reveal delay={2} className="mt-10 hidden lg:block">
+                <MediaImage item={media.speaking} className="aspect-[3/2]" />
+              </Reveal>
+            )}
             <Reveal delay={3} className="mt-10">
               <ButtonLink to="/contact?topic=speaking">Invite Dorothy to Speak</ButtonLink>
             </Reveal>
@@ -515,15 +547,21 @@ function Speaking() {
 
 /* ----------------------------------------------------------- Moments */
 
-const moments = [
-  { item: media.candid, wrap: '', img: 'aspect-[3/4]' },
-  { item: media.corporateEvent, wrap: 'md:mt-14', img: 'aspect-[3/4]' },
-  { item: media.seatedPortrait, wrap: '', img: 'aspect-[3/4]' },
-  { item: media.fullLength, wrap: 'md:mt-14', img: 'aspect-[3/4]' },
-  { item: media.withBook, wrap: 'col-span-2 md:col-span-1', img: 'aspect-[4/3] md:aspect-[3/4]' },
+/** Event photographs lead once they exist; portraits fill the strip until then. */
+const momentCandidates = [
+  media.corporateEvent,
+  media.candid,
+  media.warmPortrait,
+  media.seatedPortrait,
+  media.withBook,
+  media.fullLength,
+  media.heroPortrait,
 ]
 
 function Moments() {
+  const moments = onlyAvailable(momentCandidates).slice(0, 5)
+  if (moments.length < 3) return null
+  const cols = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }[moments.length]
   return (
     <section className="bg-ivory py-24 md:py-32">
       <div className="container-x">
@@ -540,11 +578,20 @@ function Moments() {
             <ArrowLink to="/gallery">View the Gallery</ArrowLink>
           </Reveal>
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6">
-          {moments.map((m, i) => (
-            <Reveal key={m.item.src} delay={i} className={m.wrap}>
-              <Link to="/gallery" className="group block overflow-hidden" aria-label="Open the gallery">
-                <MediaImage item={m.item} className={`zoom-on-hover ${m.img}`} />
+        <div className={`mt-14 grid grid-cols-2 gap-4 md:gap-6 ${cols}`}>
+          {moments.map((item, i) => (
+            <Reveal
+              key={item.src}
+              variant="clip"
+              delay={i}
+              className={[i % 2 === 1 && 'md:mt-14', i === moments.length - 1 && moments.length % 2 === 1 && 'max-md:col-span-2'].filter(Boolean).join(' ')}
+            >
+              <Link to="/gallery" className="group block overflow-hidden rounded-media" aria-label="Open the gallery">
+                <MediaImage
+                  item={item}
+                  position="50% 25%"
+                  className={`zoom-on-hover ${i === moments.length - 1 && moments.length % 2 === 1 ? 'aspect-[4/3] md:aspect-[3/4]' : 'aspect-[3/4]'}`}
+                />
               </Link>
             </Reveal>
           ))}

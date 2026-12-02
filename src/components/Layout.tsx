@@ -4,6 +4,7 @@ import { getMeta } from '../content/seo'
 import { site } from '../content/site'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { ScrollProgress } from './Motion'
 
 function setMeta(selector: string, attr: string, value: string) {
   const el = document.head.querySelector(selector)
@@ -42,6 +43,7 @@ export function Layout() {
   useRouteEffects()
   return (
     <>
+      <ScrollProgress />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />

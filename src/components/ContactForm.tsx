@@ -124,7 +124,7 @@ export function ContactForm({ enquiryType, onEnquiryTypeChange, className }: Pro
 
   if (status === 'success') {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className={cn('bg-white p-8 text-ink outline-none md:p-12', className)}>
+      <div ref={statusRef} tabIndex={-1} role="status" className={cn('rounded-card bg-white p-8 text-ink outline-none md:p-12', className)}>
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy text-gold">
           <Check className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
         </span>
@@ -158,7 +158,7 @@ export function ContactForm({ enquiryType, onEnquiryTypeChange, className }: Pro
       ref={formRef}
       onSubmit={onSubmit}
       noValidate
-      className={cn('relative bg-white p-6 text-ink sm:p-8 md:p-12', className)}
+      className={cn('relative rounded-card bg-white p-6 text-ink shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)] sm:p-8 md:p-12', className)}
       aria-describedby={`${id}-req`}
     >
       {locked && config && (
@@ -290,7 +290,7 @@ export function ContactForm({ enquiryType, onEnquiryTypeChange, className }: Pro
       </div>
 
       {(status === 'error' || status === 'unconfigured') && (
-        <div ref={statusRef} tabIndex={-1} role="alert" className="mt-8 border-l-2 border-gold bg-ivory p-6 text-sm leading-relaxed text-ink/80 outline-none">
+        <div ref={statusRef} tabIndex={-1} role="alert" className="mt-8 rounded-2xl border-l-2 border-gold bg-ivory p-6 text-sm leading-relaxed text-ink/80 outline-none">
           {status === 'error' ? (
             <p>
               <strong className="font-semibold text-navy">Your message could not be sent.</strong> Please check your

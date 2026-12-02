@@ -7,6 +7,7 @@ import { PageHero } from '../components/PageHero'
 import { Reveal } from '../components/Reveal'
 import { SectionIntro } from '../components/SectionIntro'
 import { VideoEmbed } from '../components/VideoEmbed'
+import { hasImage, hasVideo, onlyAvailable } from '../content/available'
 
 const pillars = [
   { title: 'The Power of Must', text: 'Turning intention into commitment, and commitment into results.' },
@@ -32,6 +33,9 @@ const certificates = [
   { item: media.certAki2019, meta: 'Association of Kenya Insurers · 2019', title: 'AKI Awards — Life Assurance Qualifier' },
   { item: media.certAki2021, meta: 'Association of Kenya Insurers · 2021', title: 'Certificate of Commendation' },
 ]
+
+const shownCertificates = certificates.filter((c) => hasImage(c.item))
+const stagePhotos = onlyAvailable([media.speaking, media.speaking2, media.speaking3])
 
 const formats = ['Keynotes', 'Panel conversations', 'Corporate team sessions', 'Mentorship & women’s forums']
 
@@ -181,7 +185,7 @@ export default function Leadership() {
             <Reveal delay={1} className="lg:col-span-5 lg:col-start-8">
               <ul className="flex flex-wrap gap-2">
                 {honours.map((h) => (
-                  <li key={h.title} className="border border-navy/20 px-4 py-2 text-xs font-medium tracking-wide text-navy">
+                  <li key={h.title} className="rounded-full border border-navy/20 px-4 py-2 text-xs font-medium tracking-wide text-navy">
                     {h.title}
                     {h.year && <span className="text-gold-ink"> · {h.year}</span>}
                   </li>
@@ -189,12 +193,13 @@ export default function Leadership() {
               </ul>
             </Reveal>
           </div>
+          {shownCertificates.length > 0 && (
           <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {certificates.map((c, i) => (
+            {shownCertificates.map((c, i) => (
               <Reveal as="li" key={c.title} delay={i}>
                 <figure>
-                  <div className="bg-white p-3 shadow-[0_24px_40px_-28px_rgb(10_29_49/0.45)] ring-1 ring-navy/8">
-                    <MediaImage item={c.item} tone="light" fit="contain" className="aspect-[4/3] bg-white" />
+                  <div className="rounded-media bg-white p-3 shadow-[0_24px_40px_-28px_rgb(10_29_49/0.45)] ring-1 ring-navy/8 transition-transform duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1.5">
+                    <MediaImage item={c.item} tone="light" fit="contain" rounded={false} className="aspect-[4/3] bg-white" />
                   </div>
                   <figcaption className="mt-5">
                     <p className="text-[0.625rem] font-semibold uppercase tracking-[0.22em] text-gold-ink">{c.meta}</p>
@@ -204,6 +209,7 @@ export default function Leadership() {
               </Reveal>
             ))}
           </ul>
+          )}
         </div>
       </section>
 
@@ -226,7 +232,7 @@ export default function Leadership() {
               <Reveal delay={2}>
                 <ul className="mt-10 flex flex-wrap gap-2">
                   {formats.map((f) => (
-                    <li key={f} className="bg-mist px-4 py-2 text-xs font-medium tracking-wide text-navy">
+                    <li key={f} className="rounded-full bg-mist px-4 py-2 text-xs font-medium tracking-wide text-navy">
                       {f}
                     </li>
                   ))}
@@ -237,21 +243,32 @@ export default function Leadership() {
               </Reveal>
             </div>
             <Reveal delay={1} className="lg:col-span-7">
-              <VideoEmbed video={videos.speakingReel} />
+              {hasVideo(videos.speakingReel) ? (
+                <VideoEmbed video={videos.speakingReel} />
+              ) : (
+                <figure className="on-dark relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-card bg-navy p-8 text-ivory md:p-12">
+                  <div aria-hidden="true" className="drift absolute -right-24 -top-24 h-80 w-80 rounded-full bg-royal/60 blur-[90px]" />
+                  <div aria-hidden="true" className="absolute -bottom-28 -right-28 h-72 w-72 rounded-full border border-gold/25" />
+                  <blockquote className="relative font-serif text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1] tracking-[-0.02em]">
+                    Don’t just try. <span className="italic text-gold">Make it a must.</span>
+                  </blockquote>
+                  <figcaption className="relative mt-8 text-[0.625rem] font-semibold uppercase tracking-[0.26em] text-ivory/60">
+                    The Power of Must — Dorothy’s philosophy
+                  </figcaption>
+                </figure>
+              )}
             </Reveal>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-4 md:mt-20 md:grid-cols-12 md:gap-6">
-            <Reveal className="col-span-2 md:col-span-6">
-              <MediaImage item={media.speaking} className="aspect-[3/2]" />
-            </Reveal>
-            <Reveal delay={1} className="md:col-span-3">
-              <MediaImage item={media.speaking2} className="aspect-[4/5]" />
-            </Reveal>
-            <Reveal delay={2} className="md:col-span-3">
-              <MediaImage item={media.speaking3} className="aspect-[4/5]" />
-            </Reveal>
-          </div>
+          {stagePhotos.length > 0 && (
+            <div className={`mt-16 grid gap-4 md:mt-20 md:gap-6 ${['', '', 'grid-cols-2', 'grid-cols-2 md:grid-cols-3'][stagePhotos.length]}`}>
+              {stagePhotos.map((m, i) => (
+                <Reveal key={m.src} variant="clip" delay={i} className={stagePhotos.length === 3 && i === 0 ? 'col-span-2 md:col-span-1' : undefined}>
+                  <MediaImage item={m} className="aspect-[4/5]" />
+                </Reveal>
+              ))}
+            </div>
+          )}
 
           <ol className="mt-20 grid gap-px bg-navy/12 md:grid-cols-2 lg:grid-cols-3">
             {speakingTopics.map((t, i) => (

@@ -90,6 +90,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: Props) {
               key={current.item.src}
               item={current.item}
               fit="contain"
+              rounded={false}
               priority
               tone={current.category === 'Recognition' ? 'light' : 'dark'}
               className={`absolute inset-0 ${current.category === 'Recognition' ? 'bg-white ring-1 ring-ivory/15' : ''}`}

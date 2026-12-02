@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { media, videos } from '../content/media'
 import { site } from '../content/site'
+import { firstAvailable, hasVideo } from '../content/available'
 import { ButtonLink } from '../components/Button'
 import { BookCover } from '../components/BookCover'
 import { EnquirySection } from '../components/EnquirySection'
@@ -8,6 +9,9 @@ import { MediaImage } from '../components/MediaImage'
 import { Reveal } from '../components/Reveal'
 import { SectionIntro } from '../components/SectionIntro'
 import { VideoEmbed } from '../components/VideoEmbed'
+
+/** Until a photograph with the book is added, the warm portrait stands in. */
+const readerImage = firstAvailable(media.withBook, media.warmPortrait)
 
 const themes = [
   { title: 'Grit', text: 'The determination to begin, to keep going and to finish what you start.' },
@@ -162,9 +166,11 @@ export default function Book() {
             </ul>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal>
-              <MediaImage item={media.withBook} className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]" />
-            </Reveal>
+            {readerImage && (
+              <Reveal variant="clip">
+                <MediaImage item={readerImage} position="50% 25%" className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]" />
+              </Reveal>
+            )}
           </div>
         </div>
       </section>
@@ -193,10 +199,12 @@ export default function Book() {
       {/* Film + details */}
       <section className="bg-mist py-24 md:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <VideoEmbed video={videos.bookFilm} />
-          </Reveal>
-          <div className="lg:col-span-4 lg:col-start-9">
+          {hasVideo(videos.bookFilm) && (
+            <Reveal className="lg:col-span-7">
+              <VideoEmbed video={videos.bookFilm} />
+            </Reveal>
+          )}
+          <div className={hasVideo(videos.bookFilm) ? 'lg:col-span-4 lg:col-start-9' : 'lg:col-span-8 lg:col-start-3'}>
             <SectionIntro eyebrow="Book Details" title="The Essentials." />
             <Reveal delay={2}>
               <dl className="mt-10 border-t border-navy/12">

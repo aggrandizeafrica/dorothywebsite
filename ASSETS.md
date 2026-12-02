@@ -1,6 +1,8 @@
 # Assets & content checklist
 
-The website is fully built with elegant placeholders. Replace them as Dorothy's assets arrive. **No code changes are needed for images.** Drop each file into `public/images/` using the exact filename below and it appears automatically.
+The website is fully built. **Visitors never see an empty slot:** any photo, video or logo that has not been supplied yet is hidden, or a portrait of Dorothy that already exists stands in for it. **No code changes are needed for images.** Drop each file into `public/images/` using the exact filename below and rebuild (or redeploy), and its slot appears automatically. While `npm run dev` is running, adding a file reloads the page.
+
+Videos appear once a link is pasted into `src/content/media.ts`. Until then their sections are hidden.
 
 ## 1. Photographs → `public/images/`
 
