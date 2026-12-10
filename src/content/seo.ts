@@ -23,17 +23,19 @@ export const personSchema: Record<string, unknown> = {
     'Dorothy Ajando Osango',
     'Dorothy Osango Ajando',
   ],
-  jobTitle: 'CEO, Blue Future Insurance Agency and Dhottie Global',
+  jobTitle: ['CEO, Blue Future Insurance Agency', 'CEO, Dhottie Global', 'Unit Manager, ICEA LION'],
   description:
     'Nairobi-based financial strategist, entrepreneur, award-winning sales leader and author of The Blue Future: Grit, Growth, and the Giving Heart.',
   address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
   worksFor: [
     { '@type': 'Organization', name: 'Blue Future Insurance Agency' },
     { '@type': 'Organization', name: 'Dhottie Global' },
+    { '@type': 'Organization', name: 'ICEA LION' },
   ],
   award: [
     'National Sales Star',
     'Woman of Excellence',
+    'AKI Awards, four-time honouree, Association of Kenya Insurers',
     'AKI Agents of the Year Awards (AAYA) 2018 Qualifier, Association of Kenya Insurers',
     'AKI Awards 2019 Qualifier, Life Assurance Business',
     'AKI Awards 2021 Qualifier, Life Assurance Business',

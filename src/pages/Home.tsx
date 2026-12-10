@@ -53,6 +53,7 @@ const identities = [
   'Author',
   'CEO, Blue Future Insurance Agency',
   'CEO, Dhottie Global',
+  'Unit Manager, ICEA LION',
 ]
 
 function Hero() {

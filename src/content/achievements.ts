@@ -30,10 +30,10 @@ export const honours: Honour[] = [
     year: '2018',
   },
   {
-    title: 'AKI Awards Qualifier — Life Assurance Business',
-    description: 'Qualified again in 2019 and 2021, receiving a Certificate of Commendation in 2021.',
+    title: 'AKI Awards — Four-Time Honouree',
+    description:
+      'Recognised four times by the Association of Kenya Insurers for life assurance business, including as a qualifier in 2019 and 2021, with a Certificate of Commendation in 2021.',
     awardedBy: 'Association of Kenya Insurers',
-    year: '2019 · 2021',
   },
   {
     title: 'Liberty Academy Contest — Certificate of Recognition',
@@ -105,6 +105,11 @@ export const milestones: Milestone[] = [
   {
     title: 'The Blue Future: Grit, Growth, and the Giving Heart',
     description: 'Dorothy shares her journey, lessons and convictions in her memoir.',
+  },
+  {
+    when: 'October 2026',
+    title: 'Promoted to Unit Manager at ICEA LION',
+    description: 'A new chapter of leadership in her insurance career.',
   },
 ]
 

@@ -136,8 +136,12 @@ const chapters: Chapter[] = [
       <>
         <p>
           Her work has earned recognition as a National Sales Star and an honour as a Woman of Excellence. The
-          Association of Kenya Insurers commended her as a qualifier for its awards in 2018, 2019 and 2021, for
-          new business production in life assurance.
+          Association of Kenya Insurers has recognised her four times for life assurance business, including as a
+          qualifier for its awards in 2018, 2019 and 2021.
+        </p>
+        <p>
+          In October 2026, she was promoted to Unit Manager at ICEA LION — a new chapter of leadership in the
+          profession that shaped her.
         </p>
         <p>
           Yet Dorothy measures leadership less by trophies than by resilience — the ability to keep going, keep

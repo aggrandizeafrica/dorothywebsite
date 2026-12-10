@@ -81,6 +81,8 @@ Nothing below has been invented. Each field stays hidden until it is filled in.
 **`src/content/achievements.ts`**
 - [x] Liberty 2018 Academy Contest and AKI 2018 / 2019 / 2021 recognition (added from the certificates)
 - [ ] Year and awarding body for **National Sales Star** and **Woman of Excellence** (`year`, `awardedBy`)
+- [ ] **Fourth AKI award:** Dorothy confirmed four AKI awards. Three are dated (2018, 2019, 2021); add the year and title of the fourth, plus a photo of its certificate if available
+- [x] October 2026: promoted to Unit Manager at ICEA LION (added to the About story, milestones and search data)
 - [ ] Years for the milestones (founding Blue Future, Dhottie Global, book publication), added as `when`
 
 **Copy to review with Dorothy**
